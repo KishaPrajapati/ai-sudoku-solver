@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" width="100%" height="100%">
+  <defs>
+    <!-- Background glow & shadows -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#c7d2fe" stop-opacity="0"/>
+    </radialGradient>
+    
+    <!-- Body Gradients -->
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#edf2f7"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+
+    <linearGradient id="headGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+
+    <!-- Screen / Face Gradient -->
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+
+    <!-- Eye Neon Glow Gradients -->
+    <linearGradient id="eyeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    
+    <!-- Blue Ear Accents -->
+    <linearGradient id="blueAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+
+    <!-- Purple/Blue Antenna Glow -->
+    <linearGradient id="antennaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.15"/>
+    </filter>
+
+    <filter id="eyeGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Soft Atmosphere -->
+  <circle cx="160" cy="140" r="130" fill="url(#bgGlow)"/>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="160" cy="245" rx="85" ry="16" fill="#64748b" opacity="0.18"/>
+
+  <!-- Left Arm / Hand -->
+  <g transform="translate(68, 145) rotate(-18)">
+    <rect x="0" y="0" width="30" height="48" rx="15" fill="url(#bodyGrad)" filter="url(#softShadow)"/>
+    <ellipse cx="15" cy="40" rx="9" ry="7" fill="#94a3b8"/>
+  </g>
+
+  <!-- Right Arm (Waving) -->
+  <g transform="translate(216, 122) rotate(28)">
+    <rect x="0" y="0" width="32" height="54" rx="16" fill="url(#bodyGrad)" filter="url(#softShadow)"/>
+    <ellipse cx="16" cy="46" rx="10" ry="8" fill="#94a3b8"/>
+    <!-- Cute Waving Sparkle -->
+    <path d="M 32 -6 Q 37 -12 42 -6 Q 48 -1 42 4 Q 37 10 32 4 Q 27 -1 32 -6 Z" fill="#fbbf24" opacity="0.9"/>
+  </g>
+
+  <!-- Main Body / Torso -->
+  <g filter="url(#softShadow)">
+    <rect x="108" y="152" width="104" height="84" rx="42" fill="url(#bodyGrad)"/>
+    <!-- Belly Screen / Emblem -->
+    <rect x="126" y="168" width="68" height="48" rx="20" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+    <circle cx="160" cy="192" r="12" fill="url(#blueAccent)"/>
+    <path d="M 155 192 L 165 192 M 160 187 L 160 197" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating Antenna -->
+  <line x1="160" y1="52" x2="160" y2="72" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="160" cy="46" r="14" fill="url(#antennaGrad)" filter="url(#eyeGlow)"/>
+  <circle cx="156" cy="42" r="4" fill="#ffffff" opacity="0.8"/>
+
+  <!-- Robot Head -->
+  <g filter="url(#softShadow)">
+    <!-- Left Ear / Headphone -->
+    <rect x="74" y="94" width="18" height="38" rx="9" fill="url(#blueAccent)"/>
+    <!-- Right Ear / Headphone -->
+    <rect x="228" y="94" width="18" height="38" rx="9" fill="url(#blueAccent)"/>
+
+    <!-- Head Outer Shell -->
+    <rect x="85" y="65" width="150" height="100" rx="46" fill="url(#headGrad)"/>
+    
+    <!-- Glossy Highlight on Head Top -->
+    <path d="M 115 72 Q 160 66 205 72 Q 160 76 115 72 Z" fill="#ffffff" opacity="0.8"/>
+
+    <!-- Dark Visor Screen -->
+    <rect x="101" y="82" width="118" height="66" rx="28" fill="url(#screenGrad)"/>
+    <!-- Visor Glass Reflection -->
+    <path d="M 108 92 Q 160 84 212 92 Q 206 97 108 100 Z" fill="#ffffff" opacity="0.12"/>
+
+    <!-- Left Eye (Glowing Blue Pill) -->
+    <rect x="122" y="97" width="24" height="32" rx="12" fill="url(#eyeGrad)" filter="url(#eyeGlow)"/>
+    <circle cx="130" cy="105" r="4.5" fill="#ffffff"/>
+
+    <!-- Right Eye (Glowing Blue Pill) -->
+    <rect x="174" y="97" width="24" height="32" rx="12" fill="url(#eyeGrad)" filter="url(#eyeGlow)"/>
+    <circle cx="182" cy="105" r="4.5" fill="#ffffff"/>
+
+    <!-- Cute Smiling Mouth Sparkle / Line -->
+    <path d="M 152 135 Q 160 141 168 135" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9"/>
+  </g>
+</svg>
